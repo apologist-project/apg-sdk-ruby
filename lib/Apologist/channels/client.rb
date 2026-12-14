@@ -129,6 +129,96 @@ module Apologist
         raise error_class.new(response.body, code: code)
       end
 
+      # Returns the status of the Manychat channel. Used as a lightweight health/verification endpoint.
+      #
+      # @param request_options [Hash]
+      # @param params [Hash]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :id
+      #
+      # @example
+      #   client.channels.get_manychat_channel_status(id: "id")
+      #
+      # @return [Apologist::Channels::Types::GetManychatChannelStatusResponse]
+      def get_manychat_channel_status(request_options: {}, **params)
+        params = Apologist::Internal::Types::Utils.normalize_keys(params)
+        request = Apologist::Internal::JSON::Request.new(
+          base_url: request_options[:base_url],
+          method: "GET",
+          path: "channels/#{URI.encode_uri_component(params[:id].to_s)}/manychat",
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Apologist::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          Apologist::Channels::Types::GetManychatChannelStatusResponse.load(response.body)
+        else
+          error_class = Apologist::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
+      # Receives a Manychat External Request for the channel. Manychat owns the contact on Instagram, Messenger,
+      # WhatsApp, or Telegram. This Agent replies with Manychat sendContent. Requests are verified with
+      # `X-Manychat-Webhook-Secret` when a webhook secret is configured. Otherwise the webhook URL must include an
+      # `api_key`. The route acknowledges immediately and processes the message asynchronously. Empty text is ignored.
+      #
+      # @param request_options [Hash]
+      # @param params [Apologist::Channels::Types::ManychatWebhookPayload]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :channel_id
+      # @option params [String, nil] :manychat_webhook_secret
+      #
+      # @example
+      #   client.channels.receive_manychat_webhook(
+      #     channel_id: "91",
+      #     manychat_webhook_secret: "manychat-webhook-secret",
+      #     subscriber_id: 123456789,
+      #     last_input_text: "Hello from Manychat"
+      #   )
+      #
+      # @return [untyped]
+      def receive_manychat_webhook(request_options: {}, **params)
+        params = Apologist::Internal::Types::Utils.normalize_keys(params)
+        request_data = Apologist::Channels::Types::ManychatWebhookPayload.new(params).to_h
+        non_body_param_names = %w[channelId X-Manychat-Webhook-Secret]
+        body = request_data.except(*non_body_param_names)
+
+        headers = {}
+        headers["X-Manychat-Webhook-Secret"] = params[:manychat_webhook_secret] if params[:manychat_webhook_secret]
+
+        request = Apologist::Internal::JSON::Request.new(
+          base_url: request_options[:base_url],
+          method: "POST",
+          path: "channels/#{URI.encode_uri_component(params[:channel_id].to_s)}/manychat",
+          headers: headers,
+          body: body,
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Apologist::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        return if code.between?(200, 299)
+
+        error_class = Apologist::Errors::ResponseError.subclass_for_code(code)
+        raise error_class.new(response.body, code: code)
+      end
+
       # Returns the status of the Discord channel. Used as a lightweight health/verification endpoint.
       #
       # @param request_options [Hash]

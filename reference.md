@@ -138,7 +138,7 @@ client.chat.list_chat_completions(traceparent: "00-4bf92f3577b34da6a3ce929d0e0e4
 <dl>
 <dd>
 
-**language:** `String` 
+**language:** `String` — A 2-letter code, a 3-letter code, or a locale. Matched as the stored tag.
     
 </dd>
 </dl>
@@ -337,6 +337,14 @@ client.chat.create_chat_completion(traceparent: "00-4bf92f3577b34da6a3ce929d0e0e
 <dd>
 
 **max_tokens:** `Integer` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**num_sources:** `Integer` — Retrieval-source cap for this request. Replaces the responder's Max Sources. 0 includes no sources, including sources carried forward from earlier turns. Omit this field to keep the responder setting.
     
 </dd>
 </dl>
@@ -1930,7 +1938,7 @@ client.ct_as.match_ctas
 <dl>
 <dd>
 
-**language:** `String` — ISO language code, or `auto` to detect from the prompt.
+**language:** `Apologist::CtAs::Types::CtaMatchRequestLanguage` — Language code, `auto` to detect from the prompt, or a language id. A numeric string is a code.
     
 </dd>
 </dl>
@@ -3513,6 +3521,159 @@ client.channels.receive_chatwoot_webhook(
 <dd>
 
 **meta:** `Apologist::Types::ChatwootConversationMeta` — Top-level conversation meta on conversation events.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Apologist::Channels::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.channels.<a href="/lib/Apologist/channels/client.rb">get_manychat_channel_status</a>(id:) -> Apologist::Channels::Types::GetManychatChannelStatusResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the status of the Manychat channel. Used as a lightweight health/verification endpoint.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.channels.get_manychat_channel_status(id: "id")
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The channel id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Apologist::Channels::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.channels.<a href="/lib/Apologist/channels/client.rb">receive_manychat_webhook</a>(channel_id:, request) -> </code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Receives a Manychat External Request for the channel. Manychat owns the contact on Instagram, Messenger, WhatsApp, or Telegram. This Agent replies with Manychat sendContent. Requests are verified with `X-Manychat-Webhook-Secret` when a webhook secret is configured. Otherwise the webhook URL must include an `api_key`. The route acknowledges immediately and processes the message asynchronously. Empty text is ignored.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.channels.receive_manychat_webhook(
+  channel_id: "91",
+  manychat_webhook_secret: "manychat-webhook-secret",
+  subscriber_id: 123456789,
+  last_input_text: "Hello from Manychat"
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**channel_id:** `String` — The channel id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**manychat_webhook_secret:** `String` — Shared secret from the channel's Webhook Secret field. Required whenever that field is set, including when the URL already has an api_key.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subscriber_id:** `Apologist::Channels::Types::ManychatWebhookPayloadSubscriberID` — Manychat subscriber id. The Agent stores this as the contact.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**last_input_text:** `String` — The contact's latest message. Empty text is ignored.
     
 </dd>
 </dl>

@@ -8,7 +8,7 @@ module Apologist
 
         field :conversation, -> { String }, optional: true, nullable: false
 
-        field :language, -> { String }, optional: true, nullable: false
+        field :language, -> { Apologist::Chat::Types::ChatCompletionRequestMetadataLanguage }, optional: true, nullable: false
 
         field :max_memories, -> { Integer }, optional: true, nullable: false
 
@@ -23,6 +23,8 @@ module Apologist
         field :referral_code, -> { String }, optional: true, nullable: false
 
         field :shared_prompt, -> { Integer }, optional: true, nullable: false
+
+        field :responder_id, -> { Integer }, optional: true, nullable: false
 
         field :translation, -> { String }, optional: true, nullable: false
 

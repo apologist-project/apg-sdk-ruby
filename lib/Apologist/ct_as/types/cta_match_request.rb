@@ -10,7 +10,7 @@ module Apologist
 
         field :device, -> { String }, optional: true, nullable: false
 
-        field :language, -> { String }, optional: true, nullable: false
+        field :language, -> { Apologist::CtAs::Types::CtaMatchRequestLanguage }, optional: true, nullable: false
 
         field :limit, -> { Integer }, optional: true, nullable: false
 

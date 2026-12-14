@@ -36,7 +36,13 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-ruby-sdk: 1.20.2
-current_generation: d25ff531744d4beb221e610d71ffac7effbc1391
+  - commit_sha: 3d3a5427a43d3e35e806a314c758aea702353f0f
+    tree_hash: 792a480432df1f6a4c7ed5cddcb77ef9886bf894
+    timestamp: 2026-12-14T01:37:33.136Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-ruby-sdk: 1.20.2
+current_generation: 3d3a5427a43d3e35e806a314c758aea702353f0f
 patches:
   - id: patch-b2534827
     content_hash: sha256:c0e690c52123f547bfb10b269e15cdf8fc30efc06f659245a89b685ad5f01e00
@@ -199,5 +205,46 @@ patches:
 
         module Apologist
           VERSION = "1.3.0"
+        end
+    status: unresolved
+  - id: patch-880dd0e1
+    content_hash: sha256:7913bef3fd903dc8e3ced9d2b065991e3696531438be48915228bd66a496247b
+    original_commit: 880dd0e1eee1a9c3a7b08ea8f56f05c477194c7b
+    original_message: Release 1.4.0.
+    original_author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+    base_generation: 89e125a4069777f36065e53717e67c80b5fc8d78
+    files:
+      - lib/Apologist/version.rb
+    patch_content: |+
+      From 880dd0e1eee1a9c3a7b08ea8f56f05c477194c7b Mon Sep 17 00:00:00 2001
+      From: "github-actions[bot]"
+       <41898282+github-actions[bot]@users.noreply.github.com>
+      Date: Wed, 21 Oct 2026 06:05:49 +0000
+      Subject: [PATCH] Release 1.4.0.
+
+      ---
+       lib/Apologist/version.rb | 2 +-
+       1 file changed, 1 insertion(+), 1 deletion(-)
+
+      diff --git a/lib/Apologist/version.rb b/lib/Apologist/version.rb
+      index 0f1427a..25faa26 100644
+      --- a/lib/Apologist/version.rb
+      +++ b/lib/Apologist/version.rb
+      @@ -1,5 +1,5 @@
+       # frozen_string_literal: true
+       
+       module Apologist
+      -  VERSION = "1.3.1"
+      +  VERSION = "1.4.0"
+       end
+      -- 
+      2.52.1
+
+    theirs_snapshot:
+      lib/Apologist/version.rb: |
+        # frozen_string_literal: true
+
+        module Apologist
+          VERSION = "1.4.0"
         end
     status: unresolved

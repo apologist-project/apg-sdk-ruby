@@ -24,6 +24,8 @@ module Apologist
 
         field :max_tokens, -> { Integer }, optional: true, nullable: false
 
+        field :num_sources, -> { Integer }, optional: true, nullable: false
+
         field :messages, -> { Internal::Types::Array[Apologist::Types::ChatMessage] }, optional: true, nullable: false
 
         field :metadata, -> { Apologist::Chat::Types::ChatCompletionRequestMetadata }, optional: true, nullable: false

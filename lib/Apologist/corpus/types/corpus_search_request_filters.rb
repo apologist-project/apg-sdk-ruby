@@ -10,7 +10,7 @@ module Apologist
 
         field :types, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
-        field :languages, -> { Internal::Types::Array[String] }, optional: true, nullable: false
+        field :languages, -> { Internal::Types::Array[Apologist::Corpus::Types::CorpusSearchRequestFiltersLanguagesItem] }, optional: true, nullable: false
 
         field :collection_ids, -> { Internal::Types::Array[Integer] }, optional: true, nullable: false
 
